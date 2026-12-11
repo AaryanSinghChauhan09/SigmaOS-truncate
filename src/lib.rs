@@ -43,11 +43,7 @@ pub fn truncate(path: &str, size: i128, create: bool) -> io::Result<()> {
 
 /// Compute effective size given reference size.
 pub fn effective_size(arg: &str, reference: u64, r#ref: Ref) -> Option<i128> {
-    let parsed = if arg.starts_with('+') || arg.starts_with('-') {
-        parse_size(arg)?
-    } else {
-        parse_size(arg)?
-    };
+    let parsed = parse_size(arg)?;
     match r#ref {
         Ref::Size => {
             if arg.starts_with('+') || arg.starts_with('-') {
