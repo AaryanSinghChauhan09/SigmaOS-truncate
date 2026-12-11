@@ -1,0 +1,17 @@
+[component]
+name = "SigmaOS-truncate"
+tier = 2
+stability = "stable"
+language = "rust"
+license = "GPL-3.0-or-later"
+description = "truncate(1)-compatible utility"
+upstream = []
+
+[contract]
+provides = ["truncate"]
+depends_on = []
+
+[maturity]
+status = "Implemented"
+test_evidence = "truncate integration tests green"
+next_milestone = "Maintained"
