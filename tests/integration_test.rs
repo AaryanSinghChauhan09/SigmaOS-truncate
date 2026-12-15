@@ -6,7 +6,7 @@ use pretty_assertions::assert_eq;
 use sigmaos_truncate::{io_block_size, parse_size_pub, set_len, truncate, Ref};
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 
 fn tmpdir(tag: &str) -> PathBuf {
@@ -19,7 +19,7 @@ fn tmpdir(tag: &str) -> PathBuf {
     dir
 }
 
-fn file_with(dir: &PathBuf, name: &str, contents: &[u8]) -> PathBuf {
+fn file_with(dir: &Path, name: &str, contents: &[u8]) -> PathBuf {
     let p = dir.join(name);
     let mut f = File::create(&p).unwrap();
     f.write_all(contents).unwrap();
