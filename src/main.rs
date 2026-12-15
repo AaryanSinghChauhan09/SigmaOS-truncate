@@ -74,7 +74,16 @@ fn usage_success() -> ! {
     }
     out.extend_from_slice(rest);
     if !lc_messages_is_en() {
-        out.extend_from_slice(TRANSLATION_BUGS.as_bytes());
+        // emit_ancillary_info prints the note between the online-help
+        // line and the "Full documentation" line.
+        let marker = b"\nFull documentation";
+        if let Some(i) = out.windows(marker.len()).position(|w| w == marker) {
+            let tail: Vec<u8> = out.split_off(i + 1);
+            out.extend_from_slice(TRANSLATION_BUGS.as_bytes());
+            out.extend_from_slice(&tail);
+        } else {
+            out.extend_from_slice(TRANSLATION_BUGS.as_bytes());
+        }
     }
     let _ = std::io::stdout().write_all(&out);
     std::process::exit(0);
