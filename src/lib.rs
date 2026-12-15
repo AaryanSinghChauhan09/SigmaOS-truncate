@@ -1,7 +1,7 @@
 //! truncate — shrink or extend the size of a file.
 #![forbid(unsafe_code)]
 
-use std::fs::OpenOptions;
+use std::fs::{File, OpenOptions};
 use std::io;
 
 /// How to interpret the size argument.
@@ -38,7 +38,28 @@ fn parse_size(s: &str) -> Option<i128> {
 /// Truncate `path` to `size` bytes (must exist unless create).
 pub fn truncate(path: &str, size: i128, create: bool) -> io::Result<()> {
     let f = OpenOptions::new().write(true).create(create).open(path)?;
+    set_len(&f, size)
+}
+
+/// Set an open file's length, clamping negative sizes to 0
+/// (matches GNU truncate, which silently floors at zero).
+pub fn set_len(f: &File, size: i128) -> io::Result<()> {
     f.set_len(size.max(0) as u64)
+}
+
+/// The file's IO block size in bytes (`st_blksize`), used by `-o`.
+/// Falls back to 512 when the platform does not report one.
+pub fn io_block_size(f: &File) -> u64 {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        f.metadata().map(|m| m.blksize()).unwrap_or(512).max(1)
+    }
+    #[cfg(not(unix))]
+    {
+        let _ = f;
+        512
+    }
 }
 
 /// Compute effective size given reference size.
