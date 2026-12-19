@@ -1,6 +1,6 @@
 ---
 name: sigmaos-truncate-maintenance
-description: Maintain SigmaOS-truncate (system): truncate(1)-compatible utility
+description: "Maintain SigmaOS-truncate (system): truncate(1)-compatible utility"
 ---
 
 # SigmaOS-truncate Maintenance & Parity Skill
