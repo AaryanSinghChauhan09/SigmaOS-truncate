@@ -8,11 +8,11 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-truncate
 - **Description:** truncate(1)-compatible utility
-- **Implementation:** Rust crate — 3 source file(s), ~1488 LOC
+- **Implementation:** Rust — 4 source file(s), ~1956 LOC + 1 shell script(s), ~4 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** `tests/` present · **CI workflows:** 1
 - **Last commit:** docs: sync generated status/readme from fleet state (2026-12-21)
-- **Working tree:** clean
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 

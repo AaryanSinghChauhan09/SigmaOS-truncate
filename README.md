@@ -39,13 +39,22 @@ Full documentation <https://www.gnu.org/software/coreutils/truncate>
 or available locally via: info '(coreutils) truncate invocation'
 ```
 
-## Next milestone
-
-Maintained
-
 ## Test evidence
 
 truncate integration tests green
+
+## Quick start
+
+```sh
+cargo build --release
+cargo run --release -- --help
+# or install: cargo install --path .
+```
+
+## What's next
+
+- Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
+- Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
 ## Build & Test
 
