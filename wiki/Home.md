@@ -4,7 +4,7 @@ truncate(1)-compatible utility
 
 ## Overview
 
-`SigmaOS-truncate` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-truncate` — truncate(1)-compatible utility. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
