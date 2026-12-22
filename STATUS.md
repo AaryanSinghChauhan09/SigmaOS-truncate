@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  truncate
+- Provides:  `truncate`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
